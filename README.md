@@ -148,6 +148,7 @@ kasa status --json               # {"state":"unlocked","keys":12,"profiles":3,"v
 | `kasa status` exit | Meaning |
 |---|---|
 | `0` | unlocked |
+| `1` | error: `profiles.json` is unreadable or corrupt (the reason is on stderr; `kasa doctor` explains it) |
 | `3` | locked (`kasa unlock`) |
 | `4` | no usable vault: not set up, still at the old place, or the move to the new place is unfinished |
 

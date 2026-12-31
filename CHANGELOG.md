@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.2 — 2026-12-31
+
+Maintenance release, no change in behaviour.
+
+- **Go 1.27.5 is now the minimum** (`go.mod`): fixes GO-2026-7038, excessive memory use in `encoding/json`, which `import`, `doctor` and the config reader call.
+- `filippo.io/age` 1.4.0, `golang.org/x/sys` and `golang.org/x/crypto` updated. age 1.4 warns about legacy X25519 keys; kasa backups are passphrase based (scrypt) and are not affected, existing backups need no re-encryption.
+- Docs: exit code 1 of `kasa status` (unreadable or corrupt `profiles.json`) added to the README tables (EN/TR) and AGENTS.md.
+
 ## 2.7.1 — 2026-11-12
 
 - **`kasa status` no longer swallows an unreadable or corrupt `profiles.json`.** The error goes to stderr and the exit code is 1 (not 0), for the human text, `-q` and `--json`, so a script calling `kasa status -q` sees a failure. 1 is the general error code and stays apart from the state codes (0 unlocked, 3 locked, 4 no vault) and from 2, which in `status` is a usage error; `doctor` keeps reporting the same fault as 2 in its own scale. The config is checked before the vault state, so a corrupt file wins over 3 and 4. Before, the human text could also panic on it. Pinned by `TestStatusBozukYapilandirma`.

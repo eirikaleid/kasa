@@ -25,7 +25,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-const version = "2.7.1"
+const version = "2.7.2"
 
 func main() { os.Exit(kasaMain(os.Args[1:])) }
 

@@ -148,6 +148,7 @@ kasa status --json               # {"state":"unlocked","keys":12,"profiles":3,"v
 | `kasa status` çıkışı | Anlamı |
 |---|---|
 | `0` | açık |
+| `1` | hata: `profiles.json` okunamıyor ya da bozuk (nedeni stderr'de; `kasa doctor` açıklar) |
 | `3` | kilitli (`kasa unlock`) |
 | `4` | kullanılabilir kasa yok: kurulmamış, eski yerinde ya da yeni yere taşıma yarım |
 
